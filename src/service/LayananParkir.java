@@ -1,45 +1,91 @@
-
 package service;
 
 import model.Kendaraan;
-import model.TempatParkir;
+import model.SlotParkir;
+import model.Pembayaran;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
-// Kelas untuk mengelola layanan parkir
 public class LayananParkir {
 
-    private List<TempatParkir> daftarTempatParkir;
+    private List<SlotParkir> daftarSlotParkir;
 
-    // Konstruktor
     public LayananParkir() {
-        daftarTempatParkir = new ArrayList<>();
+        daftarSlotParkir = new ArrayList<>();
+
+        // Membuat 10 slot khusus motor
+        for (int i = 1; i <= 10; i++) {
+            daftarSlotParkir.add(
+                    new SlotParkir(String.format("M%02d", i), "Motor")
+            );
+        }
+
+        // Membuat 5 slot khusus mobil
+        for (int i = 1; i <= 5; i++) {
+            daftarSlotParkir.add(
+                    new SlotParkir(String.format("C%02d", i), "Mobil")
+            );
+        }
     }
 
-    // Menambahkan tempat parkir
-    public void tambahTempatParkir(TempatParkir tempat) {
-        daftarTempatParkir.add(tempat);
-    }
+    public SlotParkir cariSlotTersedia(Kendaraan kendaraan) {
 
-    // Mencari tempat parkir yang tersedia
-    public TempatParkir cariTempatTersedia(Kendaraan kendaraan) {
+        if (kendaraan == null) {
+            throw new IllegalArgumentException(
+                    "Kendaraan tidak boleh kosong."
+            );
+        }
 
-        for (TempatParkir tempat : daftarTempatParkir) {
+        for (SlotParkir slot : daftarSlotParkir) {
 
-            if (tempat.isTersedia()
-                    && tempat.getJenisKendaraan().equalsIgnoreCase(
+            if (slot.isTersedia()
+                    && slot.getJenisKendaraan().equalsIgnoreCase(
                             kendaraan.getJenisKendaraan())) {
-
-                return tempat;
+                return slot;
             }
         }
 
         return null;
     }
 
-    // Mengambil seluruh daftar tempat parkir
-    public List<TempatParkir> getDaftarTempatParkir() {
-        return daftarTempatParkir;
+    public List<SlotParkir> getDaftarSlotParkir() {
+        return Collections.unmodifiableList(daftarSlotParkir);
+    }
+
+    public int jumlahSlotMotor() {
+        return 10;
+    }
+
+    public int jumlahSlotMobil() {
+        return 5;
+    }
+
+    public void gunakanSlot(SlotParkir slot) {
+        if (slot == null) {
+            throw new IllegalArgumentException("Slot parkir tidak boleh kosong.");
+        }
+        if (!daftarSlotParkir.contains(slot)) {
+            throw new IllegalArgumentException("Slot tidak terdaftar.");
+        }
+        if (!slot.isTersedia()) {
+            throw new IllegalStateException("Slot sudah terisi.");
+        }
+        slot.setTersedia(false);
+    }
+    
+    public void bebaskanSlotSetelahPembayaran(Pembayaran pembayaran) {
+        if (pembayaran == null) {
+            throw new IllegalArgumentException("Pembayaran tidak boleh kosong.");
+        }
+        if (!pembayaran.isStatusPembayaran()) {
+            throw new IllegalStateException("Slot tidak dapat dibebaskan sebelum pembayaran berhasil.");
+        }
+        SlotParkir slot = pembayaran.getTransaksiParkir()
+                .getSlotParkir();
+        if (!daftarSlotParkir.contains(slot)) {
+            throw new IllegalArgumentException("Slot tidak terdaftar.");
+        }
+        slot.setTersedia(true);
     }
 }
-

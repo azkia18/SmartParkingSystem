@@ -1,38 +1,30 @@
-
 package storage;
 
-import model.TiketParkir;
+import model.TransaksiParkir;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
-// Kelas untuk menyimpan data parkir
 public class PenyimpananParkir {
 
-    private List<TiketParkir> daftarTiket;
+    private List<TransaksiParkir> daftarTransaksi;
 
-    // Konstruktor
     public PenyimpananParkir() {
-        daftarTiket = new ArrayList<>();
+        daftarTransaksi = new ArrayList<>();
     }
 
-    // Menambahkan tiket parkir
-    public void tambahTiket(TiketParkir tiket) {
-        daftarTiket.add(tiket);
+    public void tambahTransaksi(TransaksiParkir transaksi) {
+        if (transaksi == null) {
+            throw new IllegalArgumentException("Transaksi tidak boleh kosong.");
+        }
+        daftarTransaksi.add(transaksi);
     }
 
-    // Mengambil seluruh data tiket
-    public List<TiketParkir> getDaftarTiket() {
-        return daftarTiket;
+    public List<TransaksiParkir> getDaftarTransaksi() {
+        return Collections.unmodifiableList(daftarTransaksi);
     }
 
-    // Menghapus tiket parkir
-    public void hapusTiket(TiketParkir tiket) {
-        daftarTiket.remove(tiket);
-    }
-
-    // Menghitung jumlah tiket
-    public int jumlahTiket() {
-        return daftarTiket.size();
+    public int jumlahTransaksi() {
+        return daftarTransaksi.size();
     }
 }
-
