@@ -1,28 +1,20 @@
+
 package model;
 
 public abstract class Kendaraan {
-    private String nomorPlat;
-    private String namaPemilik;
 
-    public Kendaraan(String nomorPlat, String namaPemilik) {
-        this.nomorPlat = nomorPlat;
-        this.namaPemilik = namaPemilik;
+    private String nomorPolisi;
+
+    public Kendaraan(String nomorPolisi) {
+        this.nomorPolisi = nomorPolisi;
     }
 
-    public String getNomorPlat() {
-        return nomorPlat;
+    public String getNomorPolisi() {
+        return nomorPolisi;
     }
 
-    public String getNamaPemilik() {
-        return namaPemilik;
-    }
-
-    public void setNomorPlat(String nomorPlat) {
-        this.nomorPlat = nomorPlat;
-    }
-
-    public void setNamaPemilik(String namaPemilik) {
-        this.namaPemilik = namaPemilik;
+    public void setNomorPolisi(String nomorPolisi) {
+        this.nomorPolisi = nomorPolisi;
     }
 
     public abstract String getJenisKendaraan();

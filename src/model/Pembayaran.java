@@ -1,8 +1,10 @@
+
 package model;
 
 import java.time.LocalDateTime;
 
 public class Pembayaran {
+
     private String nomorPembayaran;
     private TransaksiParkir transaksiParkir;
     private long totalBayar;
@@ -11,13 +13,20 @@ public class Pembayaran {
     private boolean statusPembayaran;
     private LocalDateTime waktuPembayaran;
 
-    public Pembayaran(String nomorPembayaran, TransaksiParkir transaksiParkir) {
+    public Pembayaran(
+            String nomorPembayaran,
+            TransaksiParkir transaksiParkir) {
+
         if (transaksiParkir == null) {
-            throw new IllegalArgumentException("Transaksi parkir tidak boleh kosong.");
+            throw new IllegalArgumentException(
+                    "Transaksi parkir tidak boleh kosong."
+            );
         }
 
         if (transaksiParkir.getTotalBiaya() <= 0) {
-            throw new IllegalArgumentException("Total biaya transaksi belum valid.");
+            throw new IllegalArgumentException(
+                    "Total biaya transaksi belum valid."
+            );
         }
 
         this.nomorPembayaran = nomorPembayaran;
@@ -58,13 +67,19 @@ public class Pembayaran {
     }
 
     public boolean prosesPembayaran(long uang) {
+
         if (statusPembayaran) {
-            throw new IllegalStateException("Pembayaran sudah berhasil.");
+            throw new IllegalStateException(
+                    "Pembayaran sudah berhasil."
+            );
         }
 
         if (uang < totalBayar) {
             return false;
         }
+
+        // Menyelesaikan transaksi setelah pembayaran mencukupi
+        transaksiParkir.selesaikanTransaksi();
 
         this.uangDiterima = uang;
         this.kembalian = uang - totalBayar;

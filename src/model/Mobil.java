@@ -1,9 +1,11 @@
+
 package model;
 
 // Kelas untuk jenis kendaraan mobil
 public class Mobil extends Kendaraan {
-    public Mobil(String nomorPlat, String namaPemilik) {
-        super(nomorPlat, namaPemilik);
+
+    public Mobil(String nomorPolisi) {
+        super(nomorPolisi);
     }
 
     @Override
@@ -11,4 +13,3 @@ public class Mobil extends Kendaraan {
         return "Mobil";
     }
 }
-

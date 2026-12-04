@@ -14,8 +14,8 @@ public class PengujianParkir {
         // 1. Pengujian pencarian slot
         LayananParkir layanan = new LayananParkir();
 
-        Motor motor = new Motor("D1234ABC", "Andi");
-        Mobil mobil = new Mobil("D5678XYZ", "Budi");
+        Motor motor = new Motor("D1234ABC");
+        Mobil mobil = new Mobil("D5678XYZ");
 
         SlotParkir slotMotor = layanan.cariSlotTersedia(motor);
         SlotParkir slotMobil = layanan.cariSlotTersedia(mobil);
@@ -73,12 +73,18 @@ public class PengujianParkir {
 
         System.out.println("8. Pembayaran kurang berhasil? "
                 + pembayaranKurang);
+        
+        System.out.println("Status setelah pembayaran kurang: "
+                + transaksi.getStatusTransaksi());
 
         boolean pembayaranCukup =
                 pembayaran.prosesPembayaran(5000);
 
         System.out.println("9. Pembayaran cukup berhasil? "
                 + pembayaranCukup);
+        
+        System.out.println("Status setelah pembayaran cukup: "
+                + transaksi.getStatusTransaksi());
 
         System.out.println("10. Kembalian: Rp"
                 + pembayaran.getKembalian());
@@ -114,7 +120,8 @@ public class PengujianParkir {
         System.out.println("\n=== PENGUJIAN STATUS SLOT ===");
 
         // Membuat kendaraan dan slot untuk pengujian
-        Motor motorTes = new Motor("D9999ABC", "Citra");
+        Motor motorTes = new Motor("D9999ABC"
+        );
 
         SlotParkir slotTes = layanan.cariSlotTersedia(motorTes);
 
@@ -164,7 +171,7 @@ public class PengujianParkir {
         // Mengisi seluruh slot motor yang masih tersedia
         int motorMasuk = 0;
         for (int i = 1; i <= 10; i++) {
-            Motor motorBaru = new Motor("MTR" + i, "Pemilik Motor " + i);
+            Motor motorBaru = new Motor("MTR" + i);
             SlotParkir slot = layanan.cariSlotTersedia(motorBaru);
             if (slot != null) {
                 layanan.gunakanSlot(slot);
@@ -174,14 +181,14 @@ public class PengujianParkir {
         System.out.println("Jumlah motor berhasil masuk: " + motorMasuk);
 
         // Mencoba memasukkan motor ke-11
-        Motor motorKe11 = new Motor("MTR11", "Pemilik Motor 11");
+        Motor motorKe11 = new Motor("MTR11");
         SlotParkir slotMotorTambahan = layanan.cariSlotTersedia(motorKe11);
         System.out.println("Motor ke-11 mendapatkan slot: " + (slotMotorTambahan != null));
 
         // Mengisi seluruh slot mobil yang masih tersedia
         int mobilMasuk = 0;
         for (int i = 1; i <= 5; i++) {
-            Mobil mobilBaru = new Mobil("MBL" + i, "Pemilik Mobil " + i);
+            Mobil mobilBaru = new Mobil("MBL" + i);
             SlotParkir slot = layanan.cariSlotTersedia(mobilBaru);
             if (slot != null) {
                 layanan.gunakanSlot(slot);
@@ -191,7 +198,7 @@ public class PengujianParkir {
         System.out.println("Jumlah mobil berhasil masuk: " + mobilMasuk);
 
         // Mencoba memasukkan mobil ke-6
-        Mobil mobilKe6 = new Mobil("MBL6", "Pemilik Mobil 6");
+        Mobil mobilKe6 = new Mobil("MBL6");
         SlotParkir slotMobilTambahan = layanan.cariSlotTersedia(mobilKe6);
         System.out.println("Mobil ke-6 mendapatkan slot: " + (slotMobilTambahan != null));
         
