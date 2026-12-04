@@ -1,7 +1,5 @@
-
 package model;
 
-// Kelas untuk jenis kendaraan motor
 public class Motor extends Kendaraan {
 
     public Motor(String nomorPolisi) {
@@ -11,5 +9,15 @@ public class Motor extends Kendaraan {
     @Override
     public String getJenisKendaraan() {
         return "Motor";
+    }
+
+    @Override
+    public long getTarifJamPertama() {
+        return 2000;
+    }
+
+    @Override
+    public long getTarifJamBerikutnya() {
+        return 1000;
     }
 }

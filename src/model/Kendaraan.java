@@ -1,4 +1,3 @@
-
 package model;
 
 public abstract class Kendaraan {
@@ -18,4 +17,9 @@ public abstract class Kendaraan {
     }
 
     public abstract String getJenisKendaraan();
+
+    // Polymorphism: setiap jenis kendaraan punya tarif sendiri
+    public abstract long getTarifJamPertama();
+
+    public abstract long getTarifJamBerikutnya();
 }

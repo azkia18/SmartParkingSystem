@@ -1,7 +1,5 @@
-
 package model;
 
-// Kelas untuk jenis kendaraan mobil
 public class Mobil extends Kendaraan {
 
     public Mobil(String nomorPolisi) {
@@ -11,5 +9,15 @@ public class Mobil extends Kendaraan {
     @Override
     public String getJenisKendaraan() {
         return "Mobil";
+    }
+
+    @Override
+    public long getTarifJamPertama() {
+        return 5000;
+    }
+
+    @Override
+    public long getTarifJamBerikutnya() {
+        return 2000;
     }
 }
