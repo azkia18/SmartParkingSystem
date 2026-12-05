@@ -20,11 +20,25 @@ public class LayananParkir {
     // pembayaran yang disiapkan untuk transaksi MENUNGGU_PEMBAYARAN
     private Map<String, Pembayaran> pembayaranTertunda = new HashMap<>();
     private LayananTarif layananTarif = new LayananTarif();
-    private PenyimpananParkir penyimpanan = new PenyimpananParkir();
+    private PenyimpananParkir penyimpanan;
     private int urutanTransaksi = 0;
     private int urutanPembayaran = 0;
 
+    // memakai folder default "data"
     public LayananParkir() {
+        this(new PenyimpananParkir());
+    }
+
+    // berguna untuk pengujian: pakai folder terpisah agar data asli aman
+    public LayananParkir(String folderData) {
+        this(new PenyimpananParkir(folderData));
+    }
+
+    public LayananParkir(PenyimpananParkir penyimpanan) {
+        if (penyimpanan == null) {
+            throw new IllegalArgumentException("Penyimpanan tidak boleh kosong.");
+        }
+        this.penyimpanan = penyimpanan;
         daftarSlotParkir = new ArrayList<>();
 
         // Membuat 10 slot khusus motor
@@ -40,7 +54,54 @@ public class LayananParkir {
                     new SlotParkir(String.format("C%02d", i), "Mobil")
             );
         }
+
+        muatData();
     }
+
+    // ================= PENYIMPANAN CSV =================
+
+    // dipanggil sekali saat layanan dibuat: pulihkan data dari CSV
+    private void muatData() {
+        daftarTransaksiAktif.addAll(penyimpanan.muat(daftarSlotParkir));
+
+        int maksimum = 0;
+        for (TransaksiParkir t : penyimpanan.getDaftarTransaksi()) {
+            maksimum = Math.max(maksimum, nomorUrut(t.getNomorTransaksi()));
+        }
+        for (TransaksiParkir t : daftarTransaksiAktif) {
+            maksimum = Math.max(maksimum, nomorUrut(t.getNomorTransaksi()));
+        }
+        urutanTransaksi = maksimum;
+
+        // setiap transaksi riwayat sudah pernah punya satu pembayaran
+        urutanPembayaran = penyimpanan.jumlahTransaksi();
+
+        // siapkan lagi pembayaran untuk transaksi yang menunggu dibayar
+        for (TransaksiParkir t : daftarTransaksiAktif) {
+            if (TransaksiParkir.STATUS_MENUNGGU_PEMBAYARAN
+                    .equals(t.getStatusTransaksi())) {
+                urutanPembayaran++;
+                pembayaranTertunda.put(t.getNomorTransaksi(),
+                        new Pembayaran(String.format("PAY%03d", urutanPembayaran), t));
+            }
+        }
+    }
+
+    // "TRX012" -> 12
+    private int nomorUrut(String nomorTransaksi) {
+        try {
+            return Integer.parseInt(nomorTransaksi.replaceAll("\\D", ""));
+        } catch (NumberFormatException e) {
+            return 0;
+        }
+    }
+
+    // dipanggil setiap ada perubahan data
+    private void simpan() {
+        penyimpanan.simpanSemua(daftarTransaksiAktif, daftarSlotParkir);
+    }
+
+    // ================= SLOT =================
 
     public SlotParkir cariSlotTersedia(Kendaraan kendaraan) {
 
@@ -86,7 +147,7 @@ public class LayananParkir {
         }
         slot.setTersedia(false);
     }
-    
+
     public void bebaskanSlotSetelahPembayaran(Pembayaran pembayaran) {
         if (pembayaran == null) {
             throw new IllegalArgumentException("Pembayaran tidak boleh kosong.");
@@ -143,6 +204,7 @@ public class LayananParkir {
         TransaksiParkir transaksi = new TransaksiParkir(
                 String.format("TRX%03d", urutanTransaksi), kendaraan, slot, waktuMasuk);
         daftarTransaksiAktif.add(transaksi);
+        simpan();
         return transaksi;
     }
 
@@ -181,6 +243,7 @@ public class LayananParkir {
         urutanPembayaran++;
         pembayaranTertunda.put(transaksi.getNomorTransaksi(),
                 new Pembayaran(String.format("PAY%03d", urutanPembayaran), transaksi));
+        simpan();
         return transaksi;
     }
 
@@ -201,6 +264,7 @@ public class LayananParkir {
         daftarTransaksiAktif.remove(transaksi);
         pembayaranTertunda.remove(nomorTransaksi);
         penyimpanan.tambahTransaksi(transaksi);
+        simpan();
         return true;
     }
 
@@ -232,5 +296,8 @@ public class LayananParkir {
 
     public List<TransaksiParkir> getRiwayat() {
         return penyimpanan.getDaftarTransaksi();
+    }
+    public List<TransaksiParkir> getDaftarTransaksiAktif() {
+    return Collections.unmodifiableList(daftarTransaksiAktif);
     }
 }
