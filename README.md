@@ -58,3 +58,8 @@ Data tetap tersimpan meskipun aplikasi ditutup.
 - CSV (Comma-Separated Values)
 - Apache NetBeans
 
+## Anggota Kelompok
+
+- Shofa Nurjanah_257006111005
+- Lutfi Fitriani_257006111011
+- Azkia Nurul Pauziah_257006111056
